@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CowCare AI — Dairy &amp; Calf Care Management</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">🐄</span>
+      <span>
+        <strong>CowCare AI</strong>
+        <small data-i18n="brand_sub">DAIRY &amp; CALF CARE</small>
+      </span>
+    </a>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a class="active" href="/" data-route="home"><span class="nav-ico">⌂</span> <span data-i18n="nav_home">Home</span></a>
+      <a href="/calves" data-route="calves"><span class="nav-ico">🐮</span> <span data-i18n="nav_calves">Calves</span></a>
+      <a href="/milk-calculator" data-route="milk-calculator"><span class="nav-ico">🥛</span> <span data-i18n="nav_milk">Milk Calc</span></a>
+      <a href="/feeding" data-route="feeding"><span class="nav-ico">🥣</span> <span data-i18n="nav_feeding">Feeding</span></a>
+      <a href="/reminders" data-route="reminders"><span class="nav-ico">⏰</span> <span data-i18n="nav_reminders">Reminders</span></a>
+      <a href="/health-records" data-route="health-records"><span class="nav-ico">🩺</span> <span data-i18n="nav_health">Health</span></a>
+      <a href="/my-cows" data-route="cows"><span class="nav-ico">📋</span> <span data-i18n="nav_cows">My Cows</span></a>
+      <a href="/history" data-route="history"><span class="nav-ico">▣</span> <span data-i18n="nav_history">History</span></a>
+      <a href="/vet-help" data-route="vet"><span class="nav-ico">☎</span> <span data-i18n="nav_vet">Vet Help</span></a>
+      <a href="/settings" data-route="settings"><span class="nav-ico">⚙</span> <span data-i18n="nav_settings">Settings</span></a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-pill" id="theme-toggle" type="button" title="Toggle Light/Dark Theme" aria-label="Toggle Light/Dark Theme">🌙</button>
+      <button class="language-btn" id="lang-toggle" type="button" aria-label="Switch language">EN / ಕನ್ನಡ</button>
+      <button class="auth-pill" id="auth-nav-btn" type="button">Sign In</button>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+  <main id="main-app" class="home-view">
+    <!-- HOME / DASHBOARD VIEW -->
+    <section class="view" id="home-view">
+      <section class="intro">
+        <p class="eyebrow"><span class="dot"></span> <span data-i18n="hero_eyebrow">YOUR FARM HEALTH &amp; CALF COMPANION</span></p>
+        <h1 data-i18n="hero_title">Care for your herd &amp; calves</h1>
+        <p data-i18n="hero_subtitle">AI skin screening, smart calf milk calculator, growth tracking, feeding logs, and health reminders in one place.</p>
+      </section>
+
+      <!-- Farmer Dashboard KPI Strip -->
+      <section class="kpi-grid" id="dashboard-kpis" aria-label="Farm overview">
+        <article class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_calves">Registered Calves</span>
+          <strong class="kpi-value" id="kpi-calf-count">—</strong>
+          <a href="/calves" class="kpi-link" data-i18n="kpi_manage_calves">Manage calves →</a>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_cows">Adult Cows</span>
+          <strong class="kpi-value" id="kpi-cow-count">—</strong>
+          <a href="/my-cows" class="kpi-link" data-i18n="kpi_manage_cows">View herd →</a>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_feeding">Today's Feedings</span>
+          <strong class="kpi-value" id="kpi-feeding-status">—</strong>
+          <a href="/feeding" class="kpi-link" data-i18n="kpi_open_feeding">Log feeding →</a>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_reminders">Pending Reminders</span>
+          <strong class="kpi-value" id="kpi-reminder-count">—</strong>
+          <a href="/reminders" class="kpi-link" data-i18n="kpi_open_reminders">View reminders →</a>
+        </article>
+      </section>
+
+      <div class="auth-banner" id="home-auth-banner">
+        <div>
+          <strong data-i18n="auth_banner_title">Sign in to save your farm records</strong>
+          <p data-i18n="auth_banner_desc">Create a free farmer account to store calf profiles, weights, feeding logs, reminders, and health records securely in the database.</p>
+        </div>
+        <button class="btn-primary" id="home-signin-btn" type="button" data-i18n="sign_in_register">Sign In / Register</button>
+      </div>
+
+      <section class="hero-grid">
+        <article class="hero-image">
+          <div class="pilot">⌖ KARNATAKA DAIRY &amp; CALF CARE</div>
+          <div class="hero-copy">
+            <h2 data-i18n="hero_card_title">Care starts with<br>a closer look.</h2>
+            <p data-i18n="hero_card_desc">Screen cows with a quick photo and keep every calf’s milk, growth, and health on track.</p>
+          </div>
+        </article>
+
+        <article class="check-panel">
+          <p class="panel-kicker">⌗ &nbsp; <span data-i18n="media_check">AI HEALTH SCREENING</span></p>
+          <h2 data-i18n="start_check">Start a health check</h2>
+          <p id="selected-cow-hint" class="selected-hint" hidden></p>
+          <p data-i18n="choose_photo_desc">Upload a clear cow photo to check for visible signs of Lumpy Skin or Foot-and-Mouth disease.</p>
+          <div class="check-actions">
+            <button class="action primary" id="take-photo" type="button">
+              <span class="action-icon">📷</span>
+              <span><strong data-i18n="take_photo">Take Photo</strong><small data-i18n="take_photo_sub">Use camera or capture image</small></span>
+              <b>→</b>
+            </button>
+            <button class="action" id="choose-gallery" type="button">
+              <span class="action-icon">🖼</span>
+              <span><strong data-i18n="choose_gallery">Choose from Gallery</strong><small data-i18n="choose_gallery_sub">Select a JPG, PNG, or WEBP photo</small></span>
+              <b>→</b>
+            </button>
+            <button class="action" id="quick-milk-calc" type="button">
+              <span class="action-icon">🥛</span>
+              <span><strong data-i18n="open_milk_calc">Smart Milk Calculator</strong><small data-i18n="open_milk_calc_sub">Calculate daily calf milk &amp; schedule</small></span>
+              <b>→</b>
+            </button>
+          </div>
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button id="analyze" type="button" hidden disabled></button>
+          <p class="privacy">🔒 &nbsp; <span data-i18n="privacy_note">Images are analyzed securely and not shared publicly.</span></p>
+          <p id="state" class="status-text" role="status" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <!-- Active Calves Age Snapshot on Dashboard -->
+      <section class="card surface-card dashboard-calves" id="dashboard-calves-section" hidden>
+        <div class="section-head">
+          <div>
+            <p class="panel-kicker">🐮 &nbsp; <span data-i18n="calf_age_tracker">CALF AGE TRACKER</span></p>
+            <h2 data-i18n="your_calves">Your Calves</h2>
+          </div>
+          <a href="/calves" data-i18n="view_all_calves">Manage all calves →</a>
+        </div>
+        <div class="mini-calf-grid" id="dashboard-calves-list"></div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="card surface-card" id="home-recent-checks">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">▤ &nbsp; <span data-i18n="recent_checks">RECENT CHECKS</span></p>
+              <h2 data-i18n="recent_checks_title">Recent checks</h2>
+            </div>
+            <a href="/history" data-i18n="view_history">View history →</a>
+          </div>
+          <div id="home-recent-list">
+            <div class="empty-checks">
+              <span class="empty-icon">▤</span>
+              <div>
+                <strong>No recent checks yet</strong>
+                <p>Your completed health checks will appear here.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card surface-card vet-card" id="vet">
+          <div>
+            <p class="panel-kicker">♡ &nbsp; <span data-i18n="vet_support">VETERINARY SUPPORT</span></p>
+            <h2 data-i18n="need_vet">Need a veterinarian?</h2>
+            <p data-i18n="vet_desc">For urgent animal health concerns in Karnataka, call the veterinary helpline.</p>
+          </div>
+          <a class="call-button" href="tel:1962">☎ &nbsp; Call 1962</a>
+          <a class="nearby" href="https://www.google.com/maps/search/veterinary+hospital" target="_blank" rel="noreferrer">⌖ &nbsp; Find nearby veterinary hospitals →</a>
+        </article>
+      </section>
+      <p class="disclaimer" data-i18n="disclaimer">Screening aid and nutrition guidance only. Always consult a qualified veterinarian.</p>
+    </section>
+
+    <!-- CALVES & GROWTH MONITORING VIEW -->
+    <section class="view" id="calves-view" hidden>
+      <div class="view-head">
+        <div>
+          <p class="panel-kicker">🐮 &nbsp; CALF CARE &amp; GROWTH</p>
+          <h2>Calf Registration &amp; Profiles</h2>
+          <p>Register calves, track automatic age from birth date, and monitor weight gain.</p>
+        </div>
+        <button class="btn-primary" id="show-calf-form" type="button">＋ Register Calf</button>
+      </div>
+
+      <p id="calf-status-msg" class="status-banner" role="status"></p>
+
+      <form class="card surface-card form-card" id="calf-form" hidden>
+        <h3 id="calf-form-title">Register New Calf</h3>
+        <input type="hidden" id="calf-edit-id">
+        <div class="form-grid">
+          <div class="field">
+            <label for="calf-name">Calf Name *</label>
+            <input id="calf-name" required placeholder="e.g., Gauri">
+          </div>
+          <div class="field">
+            <label for="calf-tag">Ear Tag / ID (optional)</label>
+            <input id="calf-tag" placeholder="e.g., KA-104">
+          </div>
+          <div class="field">
+            <label for="calf-dob">Date of Birth *</label>
+            <input id="calf-dob" type="date" required>
+          </div>
+          <div class="field">
+            <label for="calf-gender">Gender *</label>
+            <select id="calf-gender" required>
+              <option value="Female">Female (Heifer)</option>
+              <option value="Male">Male (Bull Calf)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calf-breed">Breed</label>
+            <input id="calf-breed" placeholder="e.g., HF Cross, Jersey, Hallikar">
+          </div>
+          <div class="field">
+            <label for="calf-birth-weight">Birth Weight (kg) *</label>
+            <input id="calf-birth-weight" type="number" step="0.1" min="5" max="120" required placeholder="e.g., 32.5">
+          </div>
+          <div class="field">
+            <label for="calf-mother">Mother's ID / Name</label>
+            <input id="calf-mother" placeholder="e.g., Lakshmi">
+          </div>
+          <div class="field full-span">
+            <label for="calf-notes">Additional Notes</label>
+            <textarea id="calf-notes" rows="2" placeholder="Calving notes, colostrum intake, etc."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Save Calf Profile</button>
+          <button class="secondary-button" id="cancel-calf-form" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <div class="calf-grid" id="calf-list"></div>
+
+      <!-- Calf Detail & Weight Growth Panel -->
+      <section class="card surface-card detail-panel" id="calf-detail-panel" hidden>
+        <div class="section-head">
+          <div>
+            <p class="panel-kicker">📈 &nbsp; GROWTH &amp; WEIGHT MONITORING</p>
+            <h3 id="detail-calf-name">Calf Growth</h3>
+            <p id="detail-calf-meta" class="muted"></p>
+          </div>
+          <button class="secondary-button" id="close-calf-detail" type="button">Close</button>
+        </div>
+
+        <div class="kpi-grid compact-kpis" id="growth-kpis"></div>
+
+        <div class="chart-wrapper">
+          <h4>Weight vs. Age-Specific Reference Curve (kg)</h4>
+          <div id="growth-chart-container" class="chart-box"></div>
+        </div>
+
+        <form class="inline-form" id="weight-form">
+          <input type="hidden" id="weight-calf-id">
+          <div class="field">
+            <label for="weight-date">Record Date *</label>
+            <input id="weight-date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="weight-kg">Weight (kg) *</label>
+            <input id="weight-kg" type="number" step="0.1" min="1" max="1500" required placeholder="e.g., 45.0">
+          </div>
+          <div class="field">
+            <label for="weight-notes">Notes</label>
+            <input id="weight-notes" placeholder="Healthy appetite">
+          </div>
+          <button class="btn-primary" type="submit">＋ Add Weight</button>
+        </form>
+
+        <div class="table-wrap">
+          <table class="data-table" id="weight-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Age</th>
+                <th>Weight (kg)</th>
+                <th>Gain Since Birth</th>
+                <th>ADG (kg/day)</th>
+                <th>Ref Target</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="weight-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- SMART MILK REQUIREMENT CALCULATOR VIEW -->
+    <section class="view" id="milk-calculator-view" hidden>
+      <div class="view-head">
+        <div>
+          <p class="panel-kicker">🥛 &nbsp; VALIDATED DAIRY NUTRITION</p>
+          <h2>Smart Milk Requirement Calculator</h2>
+          <p>Calculate age- and weight-appropriate daily milk volume, sessions, and feeding schedule.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <form class="card surface-card form-card" id="milk-calc-form">
+          <h3>Enter Calf Details</h3>
+          <div class="field">
+            <label for="calc-calf-select">Auto-fill from Registered Calf (optional)</label>
+            <select id="calc-calf-select">
+              <option value="">-- Enter manually --</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="calc-weight">Calf Weight (kg) *</label>
+              <input id="calc-weight" type="number" step="0.1" min="1" max="350" required placeholder="e.g., 38">
+            </div>
+            <div class="field">
+              <label for="calc-age-days">Calf Age (days) *</label>
+              <input id="calc-age-days" type="number" min="0" max="1825" required placeholder="e.g., 14">
+            </div>
+            <div class="field full-span">
+              <label for="calc-feed-type">Feeding Type</label>
+              <select id="calc-feed-type">
+                <option value="whole_milk">Whole Cow Milk</option>
+                <option value="milk_replacer">Calf Milk Replacer</option>
+                <option value="colostrum_transition">Colostrum / Transition Milk (Days 0–4)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" type="submit">Calculate Milk Plan</button>
+          </div>
+          <p id="calc-error" class="error-text" role="alert"></p>
+        </form>
+
+        <article class="card surface-card" id="milk-calc-result">
+          <p class="panel-kicker">📊 &nbsp; FEEDING RECOMMENDATION</p>
+          <h3 id="milk-stage-label">Enter weight &amp; age to calculate</h3>
+          <div class="kpi-grid compact-kpis" id="milk-result-kpis" hidden>
+            <div class="kpi-card">
+              <span class="kpi-label">Daily Milk</span>
+              <strong class="kpi-value" id="res-daily-liters">—</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Sessions / Day</span>
+              <strong class="kpi-value" id="res-sessions">—</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Per Session</span>
+              <strong class="kpi-value" id="res-per-session">—</strong>
+            </div>
+          </div>
+
+          <div id="milk-schedule-box" hidden>
+            <h4>Recommended Feeding Schedule</h4>
+            <div id="milk-schedule-list" class="schedule-list"></div>
+          </div>
+
+          <div id="milk-instructions-box" hidden>
+            <h4>Important Feeding Instructions</h4>
+            <ul id="milk-instructions-list" class="instruction-list"></ul>
+          </div>
+
+          <div id="milk-save-plan-row" hidden>
+            <button class="btn-primary" id="save-milk-plan-btn" type="button">Save as Today's Feeding Plan</button>
+            <p id="milk-save-status" class="status-text" role="status"></p>
+          </div>
+
+          <div class="vet-disclaimer-box">
+            <strong>⚠ Veterinary Guidance Notice:</strong>
+            <span id="milk-disclaimer-text">Recommendations are general dairy nutrition guidance (~10% body weight rule with age-based weaning step-down) and should be verified with a veterinarian.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEEDING MANAGEMENT VIEW -->
+    <section class="view" id="feeding-view" hidden>
+      <div class="view-head">
+        <div>
+          <p class="panel-kicker">🥣 &nbsp; DAILY FEEDING LOGS</p>
+          <h2>Feeding Management</h2>
+          <p>Plan Morning, Afternoon, and Evening milk sessions and record actual quantities fed.</p>
+        </div>
+        <button class="btn-primary" id="show-feeding-form" type="button">＋ Log Feeding</button>
+      </div>
+
+      <p id="feeding-status-msg" class="status-banner" role="status"></p>
+
+      <div class="filter-bar card surface-card">
+        <div class="field">
+          <label for="feed-filter-date">Date</label>
+          <input id="feed-filter-date" type="date">
+        </div>
+        <div class="field">
+          <label for="feed-filter-calf">Calf</label>
+          <select id="feed-filter-calf"><option value="">All Calves</option></select>
+        </div>
+        <button class="secondary-button" id="feed-filter-clear" type="button">Show All Dates</button>
+      </div>
+
+      <div class="kpi-grid compact-kpis" id="feeding-summary-kpis"></div>
+
+      <form class="card surface-card form-card" id="feeding-form" hidden>
+        <h3>Record Feeding Session</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="feed-calf">Calf *</label>
+            <select id="feed-calf" required></select>
+          </div>
+          <div class="field">
+            <label for="feed-date">Date *</label>
+            <input id="feed-date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="feed-session">Session *</label>
+            <select id="feed-session" required>
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="feed-planned">Planned Milk (L) *</label>
+            <input id="feed-planned" type="number" step="0.1" min="0" max="30" required placeholder="2.0">
+          </div>
+          <div class="field">
+            <label for="feed-actual">Actual Fed (L)</label>
+            <input id="feed-actual" type="number" step="0.1" min="0" max="30" placeholder="2.0">
+          </div>
+          <div class="field">
+            <label for="feed-status">Status</label>
+            <select id="feed-status">
+              <option value="Planned">Planned</option>
+              <option value="Completed">Completed</option>
+              <option value="Skipped">Skipped</option>
+            </select>
+          </div>
+          <div class="field full-span">
+            <label for="feed-notes">Notes</label>
+            <input id="feed-notes" placeholder="Drank eagerly, warm milk 38°C">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Save Feeding Record</button>
+          <button class="secondary-button" id="cancel-feeding-form" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <div class="table-wrap card surface-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Calf</th>
+              <th>Session</th>
+              <th>Planned (L)</th>
+              <th>Actual (L)</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="feeding-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REMINDERS VIEW -->
+    <section class="view" id="reminders-view" hidden>
+      <div class="view-head">
+        <div>
+          <p class="panel-kicker">⏰ &nbsp; CARE SCHEDULE</p>
+          <h2>Automatic Reminders</h2>
+          <p>Track feeding, weight checks, vaccinations, deworming, and health checkups. Items only complete when you mark them done.</p>
+        </div>
+        <button class="btn-primary" id="show-reminder-form" type="button">＋ Add Reminder</button>
+      </div>
+
+      <p id="reminder-status-msg" class="status-banner" role="status"></p>
+
+      <div class="filter-bar card surface-card">
+        <div class="field">
+          <label for="rem-filter-status">Status</label>
+          <select id="rem-filter-status">
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rem-filter-category">Category</label>
+          <select id="rem-filter-category">
+            <option value="">All Categories</option>
+            <option value="Feeding">Feeding</option>
+            <option value="Weight">Weight</option>
+            <option value="Vaccination">Vaccination</option>
+            <option value="Deworming">Deworming</option>
+            <option value="Health Checkup">Health Checkup</option>
+          </select>
+        </div>
+      </div>
+
+      <form class="card surface-card form-card" id="reminder-form" hidden>
+        <h3>Create Reminder</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="rem-calf">Calf (optional)</label>
+            <select id="rem-calf"><option value="">General Herd</option></select>
+          </div>
+          <div class="field">
+            <label for="rem-category">Category *</label>
+            <select id="rem-category" required>
+              <option value="Feeding">Feeding</option>
+              <option value="Weight">Weight</option>
+              <option value="Vaccination">Vaccination</option>
+              <option value="Deworming">Deworming</option>
+              <option value="Health Checkup">Health Checkup</option>
+            </select>
+          </div>
+          <div class="field full-span">
+            <label for="rem-title">Reminder Title *</label>
+            <input id="rem-title" required placeholder="e.g., Deworming dose for Gauri">
+          </div>
+          <div class="field">
+            <label for="rem-due-date">Due Date *</label>
+            <input id="rem-due-date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="rem-due-time">Due Time (optional)</label>
+            <input id="rem-due-time" type="time">
+          </div>
+          <div class="field full-span">
+            <label for="rem-notes">Notes</label>
+            <input id="rem-notes" placeholder="Check weight before dosing">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Save Reminder</button>
+          <button class="secondary-button" id="cancel-reminder-form" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <div class="reminder-list" id="reminder-list"></div>
+    </section>
+
+    <!-- HEALTH RECORDS VIEW -->
+    <section class="view" id="health-records-view" hidden>
+      <div class="view-head">
+        <div>
+          <p class="panel-kicker">🩺 &nbsp; VETERINARY LOGBOOK</p>
+          <h2>Calf Health Records</h2>
+          <p>Log observations, symptoms, vaccinations, medications, and veterinary visits.</p>
+        </div>
+        <button class="btn-primary" id="show-health-form" type="button">＋ Add Health Record</button>
+      </div>
+
+      <div class="vet-disclaimer-box">
+        <strong>⚠ Important Medical Disclaimer:</strong>
+        This application is a farm record-keeping tool and does <strong>not</strong> replace professional veterinary diagnosis or treatment.
+      </div>
+
+      <p id="health-status-msg" class="status-banner" role="status"></p>
+
+      <form class="card surface-card form-card" id="health-form" hidden>
+        <h3>New Health Record</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="hr-calf">Calf *</label>
+            <select id="hr-calf" required></select>
+          </div>
+          <div class="field">
+            <label for="hr-date">Date *</label>
+            <input id="hr-date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="hr-type">Record Type *</label>
+            <select id="hr-type" required>
+              <option value="Observation">Health Observation</option>
+              <option value="Symptom">Symptom</option>
+              <option value="Vaccination">Vaccination</option>
+              <option value="Medication">Medication</option>
+              <option value="Vet Visit">Veterinary Visit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hr-title">Title / Summary *</label>
+            <input id="hr-title" required placeholder="e.g., FMD Vaccination Dose 1">
+          </div>
+          <div class="field">
+            <label for="hr-symptoms">Symptoms (if any)</label>
+            <input id="hr-symptoms" placeholder="e.g., Mild fever, reduced appetite">
+          </div>
+          <div class="field">
+            <label for="hr-medication">Medication / Vaccine</label>
+            <input id="hr-medication" placeholder="e.g., Raksha-Ovac / Electrolyte">
+          </div>
+          <div class="field">
+            <label for="hr-dosage">Dosage</label>
+            <input id="hr-dosage" placeholder="e.g., 2 ml subcutaneous">
+          </div>
+          <div class="field">
+            <label for="hr-vet">Veterinarian Name</label>
+            <input id="hr-vet" placeholder="e.g., Dr. Ramesh">
+          </div>
+          <div class="field full-span">
+            <label for="hr-notes">Additional Notes</label>
+            <textarea id="hr-notes" rows="2" placeholder="Follow-up instructions"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Save Health Record</button>
+          <button class="secondary-button" id="cancel-health-form" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <div class="history-list" id="health-records-list"></div>
+    </section>
+
+    <!-- MY COWS VIEW -->
+    <section class="view" id="cows-view" hidden>
+      <div class="view-head">
+        <div>
+          <p class="panel-kicker">📋 &nbsp; HERD MANAGEMENT</p>
+          <h2>My Cows</h2>
+          <p>Manage adult cow profiles and link AI skin screenings to their history.</p>
+        </div>
+        <button class="btn-primary" id="show-cow-form" type="button">＋ Add Cow</button>
+      </div>
+      <p id="cow-delete-status" class="status-banner" role="status"></p>
+      <form class="card surface-card form-card" id="cow-form" hidden>
+        <h3 id="cow-form-title">Add Cow</h3>
+        <input type="hidden" id="cow-edit-id">
+        <div class="form-grid">
+          <div class="field">
+            <label for="cow-name">Cow Name / ID *</label>
+            <input id="cow-name" required placeholder="Lakshmi">
+          </div>
+          <div class="field">
+            <label for="cow-breed">Breed (optional)</label>
+            <input id="cow-breed" placeholder="HF Cross">
+          </div>
+          <div class="field">
+            <label for="cow-age">Age (optional)</label>
+            <input id="cow-age" placeholder="4 years">
+          </div>
+          <div class="field full-span">
+            <label for="cow-notes">Notes (optional)</label>
+            <textarea id="cow-notes" rows="2" placeholder="Main dairy cow"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Save Cow</button>
+          <button class="secondary-button" type="button" id="cancel-cow">Cancel</button>
+        </div>
+      </form>
+      <div class="cow-grid" id="cow-list"></div>
+    </section>
+
+    <!-- SCREENING HISTORY VIEW -->
+    <section class="view" id="history-view" hidden>
+      <div class="view-head">
+        <div>
+          <p class="panel-kicker">▣ &nbsp; SCREENING HISTORY</p>
+          <h2>AI Health Screening History</h2>
+          <p>Completed AI photo screenings saved to your farm records.</p>
+        </div>
+      </div>
+      <p id="history-delete-status" class="status-banner" role="status"></p>
+      <div class="history-list" id="history-list"></div>
+    </section>
+
+    <!-- VET HELP VIEW -->
+    <section class="view" id="vet-view" hidden>
+      <article class="card surface-card vet-card standalone">
+        <p class="panel-kicker">♡ &nbsp; VETERINARY SUPPORT</p>
+        <h2>Need a veterinarian?</h2>
+        <p>For urgent animal health concerns in Karnataka, call the 24/7 government veterinary helpline.</p>
+        <a class="call-button" href="tel:1962">☎ &nbsp; Call 1962</a>
+        <a class="nearby" href="https://www.google.com/maps/search/veterinary+hospital" target="_blank" rel="noreferrer">⌖ &nbsp; Find nearby veterinary hospitals →</a>
+        <div class="vet-tips">
+          <h4>When to call a vet immediately for a calf:</h4>
+          <ul>
+            <li>Calf refuses two consecutive milk feedings or cannot stand.</li>
+            <li>Watery diarrhea (scours) with sunken eyes or lethargy.</li>
+            <li>High fever (&gt; 39.5°C / 103.1°F) or rapid labored breathing.</li>
+            <li>Swollen, hot, or painful navel or joints.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section class="view" id="settings-view" hidden>
+      <div class="view-head">
+        <div>
+          <p class="panel-kicker">⚙ &nbsp; PREFERENCES &amp; ACCOUNT</p>
+          <h2>Settings</h2>
+        </div>
+      </div>
+      <div class="two-col-grid">
+        <article class="card surface-card">
+          <h3>Appearance &amp; Language</h3>
+          <div class="setting-row">
+            <div>
+              <strong>Color Theme</strong>
+              <p class="muted">Switch between Light and Dark farm dashboard themes.</p>
+            </div>
+            <button class="secondary-button" id="settings-theme-btn" type="button">Switch Theme</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Language</strong>
+              <p class="muted">Toggle between English and ಕನ್ನಡ (Kannada).</p>
+            </div>
+            <button class="secondary-button" id="settings-lang-btn" type="button">EN / ಕನ್ನಡ</button>
+          </div>
+          <div class="setting-row" id="import-local-row" hidden>
+            <div>
+              <strong>Import Local Browser Data</strong>
+              <p class="muted">Move cows &amp; screenings saved previously in this browser into your account.</p>
+            </div>
+            <button class="btn-primary" id="import-local-btn" type="button">Import Data</button>
+          </div>
+          <p id="settings-status" class="status-text" role="status"></p>
+        </article>
+
+        <article class="card surface-card">
+          <h3>Farmer Account</h3>
+          <div id="settings-account-info">
+            <p class="muted">Not signed in.</p>
+            <button class="btn-primary" id="settings-signin-btn" type="button">Sign In / Register</button>
+          </div>
+          <p class="small-note" style="margin-top:20px;">CowCare AI is a screening and farm management aid and does not replace professional veterinary diagnosis.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI RESULT VIEW -->
+    <section class="view" id="result-view" hidden>
+      <article class="result-page" id="result-page">
+        <p class="panel-kicker">✦ &nbsp; AI SCREENING RESULT</p>
+        <div id="result-status" class="status-badge">NOT CLEAR</div>
+        <h2 id="result-condition">Awaiting analysis</h2>
+        <p id="result-message">Select a cow photo to begin.</p>
+        <div class="result-details">
+          <p><strong>Condition</strong><span id="result-condition-detail">—</span></p>
+          <p><strong>AI Confidence</strong><span id="result-confidence">—</span></p>
+        </div>
+        <p class="result-disclaimer">Screening aid only. Consult a veterinary doctor for diagnosis.</p>
+        <div class="form-actions">
+          <button class="btn-primary" id="save-result" type="button">Save Result</button>
+          <button class="secondary-button" id="back-to-home" type="button">Check Another Photo</button>
+        </div>
+        <div class="save-box" id="save-box" hidden>
+          <label for="save-cow-name">Cow Name or ID</label>
+          <input id="save-cow-name" placeholder="Lakshmi" required>
+          <div class="form-actions">
+            <button class="btn-primary" id="confirm-save" type="button">Save</button>
+            <button class="secondary-button" id="cancel-save" type="button">Cancel</button>
+          </div>
+          <p id="save-confirmation" class="save-confirmation" role="status"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- AUTHENTICATION VIEW -->
+    <section class="view" id="auth-view" hidden>
+      <article class="card surface-card auth-card">
+        <p class="panel-kicker">🔐 &nbsp; FARMER ACCOUNT</p>
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" type="button">Sign In</button>
+          <button class="auth-tab" id="tab-register" type="button">Register</button>
+        </div>
+
+        <form id="login-form" class="form-card">
+          <div class="field">
+            <label for="login-email">Email *</label>
+            <input id="login-email" type="email" required placeholder="farmer@example.com">
+          </div>
+          <div class="field">
+            <label for="login-password">Password *</label>
+            <input id="login-password" type="password" required placeholder="••••••">
+          </div>
+          <button class="btn-primary full-width" type="submit">Sign In</button>
+        </form>
+
+        <form id="register-form" class="form-card" hidden>
+          <div class="field">
+            <label for="reg-name">Your Name *</label>
+            <input id="reg-name" required placeholder="Ramesh Gowda">
+          </div>
+          <div class="field">
+            <label for="reg-email">Email *</label>
+            <input id="reg-email" type="email" required placeholder="farmer@example.com">
+          </div>
+          <div class="field">
+            <label for="reg-phone">Phone (optional)</label>
+            <input id="reg-phone" placeholder="9876543210">
+          </div>
+          <div class="field">
+            <label for="reg-farm">Farm Name (optional)</label>
+            <input id="reg-farm" placeholder="Nandi Dairy Farm">
+          </div>
+          <div class="field">
+            <label for="reg-password">Password (min 6 chars) *</label>
+            <input id="reg-password" type="password" minlength="6" required placeholder="••••••">
+          </div>
+          <button class="btn-primary full-width" type="submit">Create Farmer Account</button>
+        </form>
+
+        <p id="auth-error" class="error-text" role="alert"></p>
+      </article>
+    </section>
+
+    <section id="result" class="card result" aria-live="polite" hidden></section>
+
+    <dialog id="confirm-dialog" class="confirm-dialog">
+      <form method="dialog">
+        <p class="panel-kicker">CONFIRM DELETION</p>
+        <h2 id="confirm-title">Delete this item?</h2>
+        <p id="confirm-message"></p>
+        <div class="form-actions">
+          <button class="secondary-button" id="confirm-cancel" value="cancel" type="button">Cancel</button>
+          <button class="delete-button" id="confirm-delete" value="delete" type="button">Delete</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="/runtime-config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

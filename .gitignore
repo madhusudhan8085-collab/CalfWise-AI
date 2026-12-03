@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+.env.*
+*.env
+backend/.secret_key
+*.pem
+*.key
+
+# Local Database & Runtime State
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend Build
+node_modules/
+.vite/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
