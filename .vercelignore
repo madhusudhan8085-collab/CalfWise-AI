@@ -1,0 +1,9 @@
+backend/
+*.db
+*.db-wal
+*.db-shm
+*.pth
+__pycache__/
+.pytest_cache/
+venv/
+.venv/

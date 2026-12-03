@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import os
 import uuid
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timezone
@@ -217,9 +218,12 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+raw_origins = os.getenv("ALLOWED_ORIGINS", "*").strip()
+allowed_origins = [o.strip().rstrip("/") for o in raw_origins.split(",") if o.strip()] if raw_origins and raw_origins != "*" else ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
