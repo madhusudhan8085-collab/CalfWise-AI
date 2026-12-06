@@ -2,15 +2,14 @@ services:
   - type: web
     name: calfwise-ai-backend
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
-      - key: COWCARE_DB_PATH
-        value: /var/data/cowcare.db
-    disk:
-      name: calfwise-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: COWCARE_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: "*"

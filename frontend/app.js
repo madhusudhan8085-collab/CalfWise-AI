@@ -187,6 +187,10 @@ async function apiFetch(path, options = {}) {
     headers.Authorization = `Bearer ${state.token}`;
   }
   const resp = await fetch(`${API_URL}${path}`, { ...options, headers });
+  const contentType = resp.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error('Backend API is not connected. Set COWCARE_AI_API_URL to your deployed FastAPI server URL.');
+  }
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
     if (resp.status === 401 && state.token) {
@@ -522,6 +526,11 @@ async function analyzePhoto(file) {
   const timeout = setTimeout(() => controller.abort(), 30000);
   try {
     const response = await fetch(`${API_URL}/predict`, { method: 'POST', body, signal: controller.signal });
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      showErrorResult('BACKEND NOT CONNECTED', 'Backend API is not connected. Set COWCARE_AI_API_URL in Vercel to your FastAPI server URL.', false);
+      return;
+    }
     const data = await response.json();
     if (!response.ok || data.success === false) {
       showErrorResult('AI ANALYSIS UNAVAILABLE', data.message || 'The image could not be analyzed.', true);
